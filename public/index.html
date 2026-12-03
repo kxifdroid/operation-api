@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b35">
+  <title>Operations overview</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <h1>Operations overview</h1>
+      <p id="coverage"></p>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="status" class="status" role="status">Loading usage data…</p>
+    <div id="dashboard" hidden>
+      <section aria-labelledby="attention-heading" class="attention">
+        <div class="section-heading">
+          <h2 id="attention-heading">Needs attention</h2>
+          <p id="alert-window"></p>
+        </div>
+        <div id="alerts"></div>
+      </section>
+      <form id="filters" aria-label="Filter usage">
+        <label>Service <select id="service"><option value="">All services</option></select></label>
+        <label>Search <input id="query" type="search" placeholder="Find a service" autocomplete="off"></label>
+        <label>From <input id="from" type="date" required></label>
+        <label>To <input id="to" type="date" required></label>
+        <button type="reset" class="reset">Reset filters</button>
+      </form>
+      <p id="filter-status" class="status" role="status" hidden></p>
+      <div id="results">
+        <section aria-labelledby="summary-heading">
+          <div class="section-heading summary">
+            <h2 id="summary-heading">Usage summary</h2>
+            <p id="selection"></p>
+          </div>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section class="service-section" aria-labelledby="services-heading">
+          <div class="section-heading">
+            <h2 id="services-heading">Service breakdown</h2>
+            <p id="comparison-periods"></p>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Service breakdown">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">Error rate · 7 days</th>
+                  <th scope="col">Mean p95 · ms</th>
+                  <th scope="col">Cost · USD</th>
+                  <th scope="col">Days recorded</th>
+                </tr>
+              </thead>
+              <tbody id="service-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <details class="quality">
+        <summary><strong>Data quality</strong><span id="quality-summary"></span></summary>
+        <p id="quality-coverage"></p>
+        <ul id="quality-issues"></ul>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
