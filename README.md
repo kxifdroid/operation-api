@@ -10,6 +10,8 @@ Run `npm test` for the five cleaning tests and the dashboard startup regression 
 
 Set the `PORT` environment variable before running `npm start` if port 3000 is occupied.
 
+Vercel serves `public/` directly and runs the two functions in `api/`. The local server and Vercel functions share the same API handlers.
+
 | Endpoint | Response |
 | --- | --- |
 | `GET /api/usage` | Cleaned rows in `{ rows }`. Optional `service` is an exact canonical name, `q` is a case-insensitive service substring, and `from` and `to` are inclusive ISO dates. |
